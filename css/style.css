@@ -1,0 +1,221 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f7f5;
+  color: #1a1a1a;
+}
+
+.app-header {
+  background: linear-gradient(145deg, #1a4731, #2d6a4f);
+  color: #ffffff;
+  padding: 2.5rem 1rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.08);
+}
+.app-header::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  right: -40px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.06);
+}
+.app-header .mosque-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.app-header .app-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+.app-header .app-subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+.app-header .app-date {
+  font-size: 0.9rem;
+  color: #c9a84c;
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.tab-switcher {
+  display: flex;
+  gap: 12px;
+  margin: -1.2rem auto 2rem;
+  position: relative;
+  z-index: 10;
+  max-width: 340px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+.tab-switcher .tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tab-switcher .tab-btn.active {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+
+.prayer-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s;
+  border-left: 4px solid transparent;
+}
+.prayer-card:hover {
+  transform: translateY(-4px);
+}
+.prayer-card.next-prayer {
+  border-left-color: #c9a84c;
+  background: #fdf3dc;
+}
+.prayer-card.next-prayer .prayer-name {
+  color: #1a4731;
+}
+.prayer-card.next-prayer .prayer-time {
+  color: #c9a84c;
+}
+.prayer-card.next-prayer .next-badge {
+  display: inline-block;
+}
+.prayer-card .prayer-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.prayer-card .prayer-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2d6a4f;
+  margin-bottom: 0.3rem;
+}
+.prayer-card .prayer-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.prayer-card .next-badge {
+  display: none;
+  background: #c9a84c;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.month-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.month-picker .month-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a4731;
+  min-width: 160px;
+  text-align: center;
+}
+.month-picker .arrow-btn {
+  background: #2d6a4f;
+  color: #ffffff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.month-picker .arrow-btn:hover {
+  background: #1a4731;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.9rem;
+}
+.prayer-table th {
+  background: #1a4731;
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.prayer-table td {
+  padding: 0.7rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: #1a1a1a;
+}
+.prayer-table tr:hover td {
+  background: #e8f5ee;
+}
+.prayer-table tr.today-row td {
+  background: #fdf3dc;
+  font-weight: 700;
+  color: #1a4731;
+}
+
+.spinner {
+  text-align: center;
+  padding: 3rem;
+  color: #2d6a4f;
+  font-size: 1rem;
+}
+
+.app-clock {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-top: 0.3rem;
+}/*# sourceMappingURL=style.css.map */

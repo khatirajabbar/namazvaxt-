@@ -1,0 +1,253 @@
+// ── Variables ───────────────────────────────────────
+$green-dark:   #1a4731;
+$green-mid:    #2d6a4f;
+$green-light:  #e8f5ee;
+$gold:         #c9a84c;
+$gold-light:   #fdf3dc;
+$white:        #ffffff;
+$text-dark:    #1a1a1a;
+$text-muted:   #6b7280;
+$font-main:    'Segoe UI', sans-serif;
+
+// ── Base ────────────────────────────────────────────
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: $font-main;
+  background: #f4f7f5;
+  color: $text-dark;
+}
+
+// ── Header ──────────────────────────────────────────
+.app-header {
+  background: linear-gradient(145deg, $green-dark, $green-mid);
+  color: $white;
+  padding: 2.5rem 1rem 3rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba($gold, 0.08);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba($gold, 0.06);
+  }
+
+  .mosque-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: $white;
+  }
+
+  .app-subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-top: 0.2rem;
+  }
+
+  .app-date {
+    font-size: 0.9rem;
+    color: $gold;
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+}
+
+// ── Tab Switcher ─────────────────────────────────────
+.tab-switcher {
+  display: flex;
+  gap: 12px;
+  margin: -1.2rem auto 2rem;
+  position: relative;
+  z-index: 10;
+  max-width: 340px;
+  background: $white;
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: $text-muted;
+    cursor: pointer;
+    transition: all 0.25s;
+
+    &.active {
+      background: $green-mid;
+      color: $white;
+    }
+  }
+}
+
+// ── Prayer Cards (Daily) ─────────────────────────────
+.prayer-card {
+  background: $white;
+  border-radius: 14px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+  border-left: 4px solid transparent;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &.next-prayer {
+    border-left-color: $gold;
+    background: $gold-light;
+
+    .prayer-name {
+      color: $green-dark;
+    }
+
+    .prayer-time {
+      color: $gold;
+    }
+
+    .next-badge {
+      display: inline-block;
+    }
+  }
+
+  .prayer-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .prayer-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: $green-mid;
+    margin-bottom: 0.3rem;
+  }
+
+  .prayer-time {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+
+  .next-badge {
+    display: none;
+    background: $gold;
+    color: $white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ── Monthly Table ────────────────────────────────────
+.month-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .month-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $green-dark;
+    min-width: 160px;
+    text-align: center;
+  }
+
+  .arrow-btn {
+    background: $green-mid;
+    color: $white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: $green-dark;
+    }
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $white;
+  font-size: 0.9rem;
+
+  th {
+    background: $green-dark;
+    color: $white;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 0.7rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    color: $text-dark;
+  }
+
+  tr:hover td {
+    background: $green-light;
+  }
+
+  tr.today-row td {
+    background: $gold-light;
+    font-weight: 700;
+    color: $green-dark;
+  }
+}
+
+// ── Loading spinner ───────────────────────────────────
+.spinner {
+  text-align: center;
+  padding: 3rem;
+  color: $green-mid;
+  font-size: 1rem;
+}
+.app-clock {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $white;
+  letter-spacing: 2px;
+  margin-top: 0.3rem;
+}
